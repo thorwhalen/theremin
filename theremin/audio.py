@@ -202,13 +202,13 @@ DFLT_SCALE = "A penta"
 
 
 @lru_cache(maxsize=128)
-def _scale_table(scale, midi_range=(0, 12), *, n_octaves=9):
-    """Sorted frequencies (Hz) of a scale over ``n_octaves``, built once per key."""
-    semitones_in_scale = scale_midi_notes(scale, midi_range=midi_range)
+def _scale_table(scale):
+    """Sorted frequencies (Hz) of a scale over 9 octaves, built once per scale."""
+    semitones_in_scale = scale_midi_notes(scale, midi_range=(0, 12))
     return tuple(
         sorted(
             440.0 * 2 ** ((12 * octave + st - 69) / 12)
-            for octave in range(n_octaves)
+            for octave in range(9)
             for st in semitones_in_scale
         )
     )
@@ -220,6 +220,7 @@ def snap_to_scale(freq, scale=DFLT_SCALE):
     >>> snap_to_scale(450, scale="C major")
     440.0
     """
+    freq = float(freq)  # compare in float64, whatever numpy type came in
     table = _scale_table(scale)
     i = bisect_left(table, freq)
     if i == len(table):
