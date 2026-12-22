@@ -1,5 +1,7 @@
 """Audio and synthesizer functions for theremin."""
 
+from bisect import bisect_left
+
 import numpy as np
 from typing import Dict, Union
 from collections.abc import Callable
@@ -199,21 +201,33 @@ from tonal import scale_midi_notes
 DFLT_SCALE = "A penta"
 
 
+@lru_cache(maxsize=128)
+def _scale_table(scale, midi_range=(0, 12), *, n_octaves=9):
+    """Sorted frequencies (Hz) of a scale over ``n_octaves``, built once per key."""
+    semitones_in_scale = scale_midi_notes(scale, midi_range=midi_range)
+    return tuple(
+        sorted(
+            440.0 * 2 ** ((12 * octave + st - 69) / 12)
+            for octave in range(n_octaves)
+            for st in semitones_in_scale
+        )
+    )
+
+
 def snap_to_scale(freq, scale=DFLT_SCALE):
-    """Snap frequency to the nearest note in the C major scale."""
-    # Frequencies of C major scale over several octaves (C, D, E, F, G, A, B)
-    # semitones_in_scale = np.array([0, 2, 4, 5, 7, 9, 11])
-    semitones_in_scale = scale_midi_notes(scale, midi_range=(0, 12))
-    scale_freqs = []
-    for octave in range(0, 9):
-        base_midi = 12 * octave
-        for st in semitones_in_scale:
-            midi_note = base_midi + st
-            hz = 440.0 * 2 ** ((midi_note - 69) / 12)
-            scale_freqs.append(hz)
-    scale_freqs = np.array(scale_freqs)
-    closest = scale_freqs[np.argmin(np.abs(scale_freqs - freq))]
-    return float(closest)
+    """Snap a frequency to the nearest note of ``scale`` (the lower one on a tie).
+
+    >>> snap_to_scale(450, scale="C major")
+    440.0
+    """
+    table = _scale_table(scale)
+    i = bisect_left(table, freq)
+    if i == len(table):
+        # Past the top note; +inf snaps to the bottom one, as NaN and -inf do
+        return float(table[-1] if freq != float("inf") else table[0])
+    if i and freq - table[i - 1] <= table[i] - freq:
+        i -= 1
+    return float(table[i])
 
 
 # --- New: export frequencies of a given scale in a range ---
