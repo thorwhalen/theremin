@@ -2,7 +2,6 @@
 
 > A video-to-sound theremin
 
-
 ## Pages in this subsection
 
 - [theremin](theremin.html.md): The objective of this project is to make “instruments” that work like a theremin,

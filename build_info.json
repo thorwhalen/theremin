@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T04:57:59Z",
+  "built_at": "2026-12-22T04:51:17Z",
   "package": {
     "name": "theremin",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "display_name": "theremin",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "770ccf13d883ba0d701894b275073665563779c4",
-    "short_commit": "770ccf1",
+    "commit": "f8335e7557b295df65ad1bd48f41eb85fe1e764b",
+    "short_commit": "f8335e7",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/theremin",
-    "commit_url": "https://github.com/thorwhalen/theremin/commit/770ccf13d883ba0d701894b275073665563779c4",
+    "commit_url": "https://github.com/thorwhalen/theremin/commit/f8335e7557b295df65ad1bd48f41eb85fe1e764b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/theremin",
-    "sha": "770ccf13d883ba0d701894b275073665563779c4",
+    "sha": "f8335e7557b295df65ad1bd48f41eb85fe1e764b",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45114659838",
-    "run_url": "https://github.com/thorwhalen/theremin/actions/runs/45114659838",
+    "run_id": "50975260120",
+    "run_url": "https://github.com/thorwhalen/theremin/actions/runs/50975260120",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.8",
+    "latest": "0.0.9",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/theremin && cd theremin\ngit checkout 770ccf13d883ba0d701894b275073665563779c4\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/theremin && cd theremin\ngit checkout f8335e7557b295df65ad1bd48f41eb85fe1e764b\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install theremin` gives newer code than these docs describe."
+      "The documented version (0.0.8) is behind the latest release on PyPI (0.0.9): `pip install theremin` gives newer code than these docs describe."
     ]
   }
 }

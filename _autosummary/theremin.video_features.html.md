@@ -15,7 +15,7 @@ Hand gesture recognition and feature extraction for theremin.
 | [`HandGestureRecognizer`](#theremin.video_features.HandGestureRecognizer)([mode, max_hands, ...])   | A class to detect hand gestures using MediaPipe's GestureRecognizer.   |
 |--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
 
-### *class* theremin.video_features.HandGestureRecognizer(mode=False, , max_hands=2, detection_con=0.5, track_con=0.5, gesture_recognizer_path='/home/runner/work/theremin/theremin/theremin/data/gesture_recognizer.task')
+### *class* theremin.video_features.HandGestureRecognizer(mode=False, `*`, max_hands=2, detection_con=0.5, track_con=0.5, gesture_recognizer_path='/home/runner/work/theremin/theremin/theremin/data/gesture_recognizer.task')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

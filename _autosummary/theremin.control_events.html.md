@@ -83,7 +83,7 @@ Return a plain-data (JSON-serializable) representation of a knob value.
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### theremin.control_events.render_recording(synth, control_events, , output_filepath='theremin_recording.wav')
+### theremin.control_events.render_recording(synth, control_events, `*`, output_filepath='theremin_recording.wav')
 
 Render a run’s recorded control events to an audio file. Dial keys only.
 
@@ -113,7 +113,7 @@ Returns the path written to.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### theremin.control_events.renderable_events(control_events, , dials=None)
+### theremin.control_events.renderable_events(control_events, `*`, dials=None)
 
 Restrict recorded control events to plain-data dial updates, ready to render.
 

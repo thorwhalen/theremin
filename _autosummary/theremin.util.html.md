@@ -95,7 +95,7 @@ Formats all numerical values in a dictionary to strings with a specified number 
 #### NOTE
 Non-numeric values are left unchanged.
 
-### theremin.util.format_label_xyz(label, x, y, z, , label_width=15, coord_width=8)
+### theremin.util.format_label_xyz(label, x, y, z, `*`, label_width=15, coord_width=8)
 
 Format the label and coordinates with customizable widths.
 

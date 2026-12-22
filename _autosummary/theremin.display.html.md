@@ -10,7 +10,7 @@ Display utilities for theremin visualization.
 | [`draw_on_screen`](#theremin.display.draw_on_screen)(recognizer, img, hand_detection)    | Draw hand landmarks, wrist lines, and sound features on the image.                     |
 | [`draw_wrist_lines`](#theremin.display.draw_wrist_lines)(img, hand_detection, mp_hands)    | Draws vertical and horizontal lines from the edges of the image to the wrist position. |
 
-### theremin.display.display_sound_features_on_image(img, sound_features, , font=0, font_scale=1.0, color=(0, 255, 0), thickness=2, float_format='.2f', x_pos=10, y_pos=30, y_increment=30, bg_color=(150, 150, 150, 128))
+### theremin.display.display_sound_features_on_image(img, sound_features, `*`, font=0, font_scale=1.0, color=(0, 255, 0), thickness=2, float_format='.2f', x_pos=10, y_pos=30, y_increment=30, bg_color=(150, 150, 150, 128))
 
 Display sound features on the image with a semi-transparent background.
 

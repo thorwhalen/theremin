@@ -69,7 +69,7 @@ Return last key code (or -1) using cv2.waitKey, importing cv2 lazily.
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### theremin.script_utils.run_theremin(, video_features='many_video_features', pipeline=None, knobs=None, synth=None, log_video_features=None, log_knobs=None, record_to_file='theremin_recording.wav', window_name='Hand Gesture Recognition with Theremin', draw_on_screen=None, only_keep_new_freqs=True, freq_trans_override='_\_USE_DEFAULT_\_')
+### theremin.script_utils.run_theremin(`*`, video_features='many_video_features', pipeline=None, knobs=None, synth=None, log_video_features=None, log_knobs=None, record_to_file='theremin_recording.wav', window_name='Hand Gesture Recognition with Theremin', draw_on_screen=None, only_keep_new_freqs=True, freq_trans_override='_\_USE_DEFAULT_\_')
 
 Run the realtime theremin loop.
 
